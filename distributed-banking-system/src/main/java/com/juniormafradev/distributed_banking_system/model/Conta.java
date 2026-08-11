@@ -5,7 +5,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "tb_conta")
+@Table(name = "conta_db")
 public class Conta {
 
 	@Id
@@ -14,6 +14,7 @@ public class Conta {
 	private Double saldo;
 
 	public Conta() {
+
 	}
 
 	public Conta(String id, String titular, Double saldo) {
@@ -24,19 +25,31 @@ public class Conta {
 
 	public void debitar(Double valor) {
 		if (valor <= 0 || valor == null)
-			throw new IllegalArgumentException("Valor incorreto!");
+			throw new IllegalArgumentException("Valor para debito inválido.");
 
-		if (this.saldo < valor)
-			throw new IllegalArgumentException("Saldo insuficiente!");
+		if (valor > this.saldo)
+			throw new IllegalArgumentException("Saldo insuficiente.");
 
 		this.saldo -= valor;
 	}
 
 	public void creditar(Double valor) {
 		if (valor <= 0 || valor == null)
-			throw new IllegalArgumentException("Valor incorreto!");
+			throw new IllegalArgumentException("Valor para debito inválido.");
 
 		this.saldo += valor;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public String getTitular() {
+		return titular;
+	}
+
+	public Double getSaldo() {
+		return saldo;
 	}
 
 }
