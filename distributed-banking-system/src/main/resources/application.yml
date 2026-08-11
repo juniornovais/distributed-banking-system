@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  # PostgreSQL (Banco de Dados Relacional - Dados principais como contas e usuários)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_db
+    username: user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # Bloco Unificado para Redis e MongoDB
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    mongodb:
+      uri: mongodb://localhost:27017/bank_logs
+
+  # RabbitMQ (Mensageria e Filas - Processamento assíncrono, ex: envio de comprovantes)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+# Tooling / Observabilidade (Métricas do sistema para monitoramento)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
