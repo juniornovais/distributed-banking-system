@@ -5,7 +5,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "conta_db")
+@Table(name = "tb_contas")
 public class Conta {
 
 	@Id

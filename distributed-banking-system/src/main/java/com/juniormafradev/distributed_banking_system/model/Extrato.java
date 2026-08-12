@@ -15,8 +15,8 @@ public class Extrato {
 	private Double valor;
 	private LocalDateTime dataHora;
 
-	public Extrato(String id, String contaOrigemId, String contaDestinoId, Double valor, LocalDateTime dataHora) {
-		this.id = id;
+	public Extrato(String contaOrigemId, String contaDestinoId, Double valor, LocalDateTime dataHora) {
+
 		this.contaOrigemId = contaOrigemId;
 		this.contaDestinoId = contaDestinoId;
 		this.valor = valor;
