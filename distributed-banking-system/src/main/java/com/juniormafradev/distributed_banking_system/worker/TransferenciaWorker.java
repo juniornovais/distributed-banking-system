@@ -28,12 +28,11 @@ public class TransferenciaWorker {
 	}
 
 	@RabbitListener(queues = RabbitMQConfig.QUEUE)
-	@Transactional // Garante consistência no Postgres
+	@Transactional
 	public void processar(TransferenciaDTO dto) {
 		System.out.println("⚙️ [WORKER] Processando transferência da conta " + dto.contaOrigemId() + " para "
 				+ dto.contaDestinoId());
 
-		// 1. Atualiza Postgres (DB WRITE)
 		var origem = contaRepository.findById(dto.contaOrigemId()).orElseThrow();
 		var destino = contaRepository.findById(dto.contaDestinoId()).orElseThrow();
 
@@ -43,19 +42,14 @@ public class TransferenciaWorker {
 		contaRepository.save(origem);
 		contaRepository.save(destino);
 
-		// 2. Salva Histórico no MongoDB (NoSQL)
-
-		// public Extrato(String id, String contaOrigemId, String contaDestinoId, Double
-		// valor, LocalDateTime dataHora) {
 
 		Extrato log = new Extrato(dto.contaOrigemId(), dto.contaDestinoId(), dto.valor(), LocalDateTime.now());
 		extratoMongoRepository.save(log);
 
-		// 3. Invalida os Caches no Redis para forçar releitura na próxima consulta
 		redisTemplate.delete("saldo:" + dto.contaOrigemId());
 		redisTemplate.delete("saldo:" + dto.contaDestinoId());
 
-		System.out.println("✅ [WORKER] Transferência concluída com sucesso!");
+		System.out.println(" [WORKER] Transferência concluída com sucesso!");
 	}
 
 }

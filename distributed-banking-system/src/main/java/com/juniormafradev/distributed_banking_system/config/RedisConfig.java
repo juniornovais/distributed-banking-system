@@ -32,20 +32,9 @@ public class RedisConfig {
 		return template;
 	}
 
-	// Configuração do CacheManager que o Spring está pedindo
 	@Bean
 	public CacheManager cacheManager(RedisConnectionFactory connectionFactory) {
-		RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(10)) // Define
-																														// tempo
-																														// de
-																														// vida
-																														// (TTL)
-																														// padrão
-																														// do
-																														// cache
-																														// para
-																														// 10
-																														// min
+		RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(10)) 
 				.disableCachingNullValues()
 				.serializeKeysWith(
 						RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
