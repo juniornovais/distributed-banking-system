@@ -1,6 +1,6 @@
 #  Distributed Banking System
 
-Um sistema bancário distribuído desenvolvido com **Spring Boot** que demonstra conceitos avançados de arquitetura distribuída, processamento assíncrono e integração com múltiplas tecnologias.
+Projeto de sistema bancário, focado em aprender novas funcionalidade com **Spring Boot** e demonstrar conceitos avançados de arquitetura distribuída, processamento assíncrono e integração com múltiplas tecnologias.
 
 ##  Visão Geral
 
