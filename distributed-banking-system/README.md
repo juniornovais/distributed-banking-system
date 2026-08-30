@@ -10,7 +10,7 @@ Este projeto implementa um sistema de transferências bancárias com foco em:
 -  **Performance**: Redis para cache e MongoDB para auditoria
 -  **Conformidade**: Transações seguras com validações
 
-### Arquitetura de Alto Nível
+### Arquitetura 
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -120,21 +120,21 @@ A aplicação estará disponível em: **http://localhost:8080**
 ## 🔄 Fluxo de Transferência
 
 ```
-1. Cliente envia requisição POST /transferencias
+ Cliente envia requisição POST /transferencias
    ↓
-2. TransferenciaController valida e envia para RabbitMQ
+TransferenciaController valida e envia para RabbitMQ
    ↓
-3. TransferenciaWorker consome a mensagem
+ TransferenciaWorker consome a mensagem
    ↓
-4. Busca contas no PostgreSQL (com cache Redis)
+Busca contas no PostgreSQL (com cache Redis)
    ↓
-5. Valida saldo e debita conta origem
+ Valida saldo e debita conta origem
    ↓
-6. Credita conta destino
+ Credita conta destino
    ↓
-7. Registra auditoria no MongoDB
+ Registra auditoria no MongoDB
    ↓
-8. Commit das transações
+ Commit das transações
 ```
 
 
@@ -156,9 +156,6 @@ Este projeto demonstra:
 
 ---
 
-## 📝 Licença
-
-Este projeto está sob licença **MIT**. Veja [LICENSE](LICENSE) para detalhes.
-
-
+## Observação:
+Esse projeto foi criado para estudos.
 
